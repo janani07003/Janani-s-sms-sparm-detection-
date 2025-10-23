@@ -1,0 +1,29 @@
+import pandas as pd
+from google.colab import files
+
+# Upload CSV
+uploaded = files.upload()
+df = pd.read_csv(next(iter(uploaded)))
+print(df.head())
+
+
+# Step 1: Import required libraries
+import pandas as pd
+from google.colab import files
+
+# Step 2: Upload the CSV file
+print("📂 Please choose your CSV file to upload:")
+uploaded = files.upload()
+
+# Step 3: Read the uploaded file into a pandas DataFrame
+for filename in uploaded.keys():
+    df = pd.read_csv(filename)
+    print(f"\n✅ Successfully uploaded: {filename}\n")
+
+# Step 4: Preview the dataset
+print("📊 Preview of your dataset:")
+print(df.head())
+
+# Step 5: (Optional) Check dataset information
+print("\nℹ️ Dataset Info:")
+print(df.info())
